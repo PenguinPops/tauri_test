@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:13
+    container_name: license_db
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=license_store
+    network_mode: "host"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+volumes:
+  postgres_data:
